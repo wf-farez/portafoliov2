@@ -1,45 +1,44 @@
 ---
-import { Image } from "astro:assets";
+import type { Project } from "../data/portfolio";
 import Skill from "./Skill.astro";
+import Icon from "./Icon.astro";
 
-interface Project {
-    title: string;
-    description: string;
-    urlImg: string;
-    link: string;
-    usedSkills: { name: string; iconUrl: string }[]; // Definimos el tipo de skills
-}
 interface Props {
     project: Project;
-    index: number;
 }
 
-
-const { index, project } = Astro.props;
-const { title, description, urlImg, usedSkills, link } = project;
-
-const itShouldBeReverse = index % 2 == 0;
-const className = itShouldBeReverse
-    ? "w-full flex flex-col items-center md:items-start md:flex-row gap-4 md:gap-8 max-w-96 p-4 md:p-0 md:max-w-screen-md"
-    : "w-full flex flex-col items-center md:items-start md:flex-row-reverse gap-4 md:gap-8 max-w-96 p-4 md:p-0 md:max-w-screen-md";
+const { title, description, urlImg, usedSkills, link, linkLabel } = Astro.props.project;
+const isGithub = link.includes("github.com");
 ---
 
-<div class={className}>
-    <Image
-        src={urlImg}
-        alt="Project image"
-        width="128"
-        height="128"
-        class="w-full object-contain object-center md:max-w-80"
-    />
-    <div class="flex flex-col gap-2 flex-1">
-        <div class="flex flex-col">
-            <h3 class="text-xl md:text-2xl lg:text-3xl font-bold">{title}</h3>
-            <a href={link} class="underline text-blue-600 italic">{link}</a>
+<article
+    class="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition duration-300 hover:-translate-y-1 hover:border-indigo-400/40 hover:shadow-2xl hover:shadow-indigo-500/10"
+    data-reveal
+>
+    <a href={link} target="_blank" rel="noopener" class="relative block aspect-[16/9] overflow-hidden bg-slate-900" tabindex="-1">
+        <img
+            src={urlImg}
+            alt={title}
+            loading="lazy"
+            class="size-full object-cover transition duration-500 group-hover:scale-105"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
+    </a>
+    <div class="flex flex-1 flex-col gap-4 p-6">
+        <div class="flex flex-wrap gap-2">
+            {usedSkills.map((s) => <Skill skill={s} size="sm" />)}
         </div>
-        <div class="mt-2 flex flex-wrap gap-2">
-            {usedSkills.map((usedSkill) => <Skill skill={usedSkill} />)}
-        </div>
-        <p class="text-pretty">{description}</p>
+        <h3 class="font-display text-xl font-semibold leading-snug text-white">{title}</h3>
+        <p class="flex-1 leading-relaxed text-slate-400">{description}</p>
+        <a
+            href={link}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex w-fit items-center gap-2 text-sm font-semibold text-indigo-300 transition hover:text-white"
+        >
+            <Icon name={isGithub ? "github" : "external"} class="size-4" />
+            {linkLabel ?? (isGithub ? "Ver código" : "Ver proyecto")}
+            <Icon name="arrow-right" class="size-4 transition group-hover:translate-x-1" />
+        </a>
     </div>
-</div>
+</article>

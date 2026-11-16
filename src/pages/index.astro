@@ -1,285 +1,178 @@
 ---
 import Footer from "../components/Footer.astro";
+import Icon from "../components/Icon.astro";
 import JobTimeline from "../components/JobTimeline.astro";
 import Navbar from "../components/Navbar.astro";
 import Project from "../components/Project.astro";
+import SectionHeading from "../components/SectionHeading.astro";
 import Skill from "../components/Skill.astro";
 import Layout from "../layouts/Layout.astro";
+import { JOBS, PROFILE, PROJECTS, SKILLS } from "../data/portfolio";
 
-interface Skill {
-    name: string;
-    iconUrl: string;
-}
-
-interface Project {
-    title: string;
-    description: string;
-    urlImg: string;
-    link: string;
-    usedSkills: { name: string; iconUrl: string }[]; // Habilidades usadas en el proyecto
-}
-
-
-const SKILLS: Skill[] = [
-    {
-        name: "JavaScript",
-        iconUrl: "/icons/javascript.png",
-    },
-    {
-        name: "TypeScript",
-        iconUrl: "/icons/typescript.png",
-    },
-    {
-        name: "TailwindCSS",
-        iconUrl: "/icons/tailwindcss.png",
-    },
-    {
-        name: "Angular",
-        iconUrl: "/icons/angular.png",
-    },
-    {
-        name: "HTML5",
-        iconUrl: "/icons/html.svg",
-    },
-    {
-        name: "CSS3",
-        iconUrl: "/icons/css.svg",
-    },
-    {
-        name: "PostgreSQL",
-        iconUrl: "/icons/postgresql.png",
-    },
-    {
-        name: "Git",
-        iconUrl: "/icons/git.png",
-    },
-];
-
-const PROJECTS: Project[] = [
-    {
-        title: "Frontend: Solución de Software para transporte de pasajeros",
-        urlImg: "/project1.png",
-        description:
-            "Sistema de administrador para ingreso de información de servicio de transporte intercantonal e interprovincial en Ecuador. Desarrollado en Angular",
-        link: "https://github.com/wf-farez/frontend_transporte",
-        usedSkills: [
-            {
-                name: "Angular",
-                iconUrl: "/icons/angular.png",
-            },
-           
-        ],
-    },
-    {
-        title: "Backend: Solución de Software para transporte de pasajeros",
-        urlImg: "/project1.png",
-        description:
-            "Backend Sistema de administrador para ingreso de informacion de servicio de transporte intercantonal e interprovincial en Ecuador. Desarrollo en Spring. Base de datos Postgres y Firebase",
-        link: "https://github.com/wf-farez/backend_transporte",
-        usedSkills: [
-            {
-                name: "Spring",
-                iconUrl: "/icons/spring.png",
-            },
-            {
-                name: "Firebase",
-                iconUrl: "/icons/firebase.png",
-            },
-            {
-                name: "Postgres",
-                iconUrl: "/icons/postgresql.png",
-            },
-        ],
-    },
-    
-    {
-        title: "Deteccion de pishing en paginas web",
-        urlImg: "/project3.jpg",
-        description:
-            "Proyecto desarrollado en Python para detectar sitios web fraudulentos (phishing) mediante técnicas de aprendizaje automático. Utilizando características como la URL y enlaces sospechosos, el modelo clasifica páginas web como legítimas o phishing. Esto permite predecir de manera eficiente la seguridad de las páginas y ayudar a los usuarios a navegar de forma más segura.",
-        link: "https://github.com/wf-farez/Deteccion_pishing.git",
-        usedSkills: [
-            {
-                name: "Python",
-                iconUrl: "/icons/python.png",
-            },
-        
-            
-        ],
-    },
-    {
-        title: "Diseño e implementacion de una plataforma de Bussiness Intelligence y aplicacion de modelos de Mineria de Datos",
-        urlImg: "/pentaho.jpg",
-        description:
-            "Este proyecto crea una plataforma de Business Intelligence utilizando Pentaho para el proceso ETL (Extracción, Transformación y Carga) de datos. Posteriormente, se aplican modelos de minería de datos con RapidMiner para identificar patrones y tendencias.",
-        link: "https://drive.google.com/drive/folders/1oY6FAfOS3Y_ngS8C-UMEmrHSFGiocBcL?usp=sharing",
-        usedSkills: [
-            {
-                name: "Pentaho",
-                iconUrl: "/icons/pentaho.jpg",
-            },
-            {
-                name: "RapidMiner",
-                iconUrl: "/icons/rapidminer.png",
-            }
-        ],
-    },
-    
-    {
-        title: "Aplicacion web para creacion de Cursos en Linea",
-        urlImg: "/curso.png",
-        description:
-            "Este proyecto consiste en el desarrollo de una aplicación web para la creación de cursos en línea. Utilizando tecnologías como HTML, CSS y JavaScript, se ha construido una plataforma interactiva que permite a los usuarios crear, gestionar y ofrecer cursos educativos de manera fácil y accesible.",
-        link: "https://github.com/wf-farez/cursos.git",
-        usedSkills: [
-            {
-                name: "HTML",
-                iconUrl: "/icons/html.svg",
-            },
-            {
-                name: "JavaScript",
-                iconUrl: "/icons/javascript.png",
-            }
-        ],
-    },
-    
+const STATS = [
+    { value: JOBS.length, label: "Experiencias profesionales" },
+    { value: PROJECTS.length, label: "Proyectos destacados" },
+    { value: SKILLS.length, label: "Tecnologías" },
 ];
 ---
 
-<Layout title="Walter Farez | FullStack Web Developer">
-    <header
-        id="inicio"
-        class="h-dvh bg-[url('/fondo1.jpg')] bg-cover bg-center flex flex-col justify-between"
-    >
-        <Navbar />
-        <div class="flex flex-col items-center gap-1">
+<Layout title={`${PROFILE.name} | ${PROFILE.role}`}>
+    <Navbar />
 
-            <h2 class="text-2xl md:text-3xl lg:text-4xl text-center font-bold text-white">
-                Transformando ideas en codigo
-                            </h2>
+    <!-- HERO -->
+    <section id="inicio" class="relative isolate overflow-hidden pt-28 pb-20 sm:pt-36 sm:pb-28">
+        <div class="bg-grid absolute inset-0 -z-10"></div>
+        <div class="absolute -top-40 left-1/2 -z-10 h-[32rem] w-[32rem] -translate-x-1/2 rounded-full bg-indigo-600/25 blur-3xl"></div>
+        <div class="absolute top-40 right-0 -z-10 h-72 w-72 rounded-full bg-cyan-500/10 blur-3xl"></div>
 
-            <div class="float-center lg:float-end ">
-               <img 
-    class="w-48 h-48 transition-transform duration-500 hover:scale-105 hover:-translate-y-1" 
-    src="/perfil.png" 
-    alt="Foto de perfil" 
-  />
-            </div>
+        <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.3fr_1fr]">
+            <div class="text-center lg:text-left" data-reveal>
+                <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300">
+                    <span class="relative flex size-2">
+                        <span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex size-2 rounded-full bg-emerald-400"></span>
+                    </span>
+                    Disponible para nuevos proyectos
+                </span>
 
-<div class="flex justify-start">
-  <h3 class="w-1/2 text-xl md:text-2xl lg:text-3xl text-left text-white leading-relaxed">
-    Hola, soy Walter Farez, un profesional en tecnología apasionado por crear soluciones 
-    digitales eficientes y funcionales
-  </h3>
-</div>
+                <h1 class="mt-6 font-display text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
+                    Hola, soy {PROFILE.name}
+                    <span class="block text-gradient">{PROFILE.headline}</span>
+                </h1>
 
-            
-        </div>
+                <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-slate-400 lg:mx-0">
+                    <strong class="font-semibold text-slate-200">{PROFILE.role}.</strong>
+                    {" "}{PROFILE.intro}
+                </p>
 
-        <div>
-
-        </div>
-        <!-- <div class="flex justify-center mb-10">
-            <a href="#about" class="p-4 bg-custom-purple_darker rounded-full">
-                <img
-                    src="/icons/down-arrow.svg"
-                    class="size-6 animate-bounce motion-reduce:animate-none"
-                    alt="Arrow"
-                />
-            </a>
-        </div> -->
-
-
-    </header>
-    <main>
-        <section
-            id="about"
-            class="bg-custom-purple_darker flex flex-col md:flex-row gap-4 md:gap-12 p-4"
-        >
-            <article class="flex flex-col gap-2">
-                <h3 class="text-center text-lg md:text-xl text-white font-bold">
-                    Habilidades Profesionales
-                </h3>
-                <div class="flex justify-center -mt-2">
-                    <span class="text-center text-gray-300"
-                        ></span
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+                    <a
+                        href="#projects"
+                        class="inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:bg-indigo-400"
                     >
+                        Ver proyectos <Icon name="arrow-right" class="size-4" />
+                    </a>
+                    <a
+                        href="#contact"
+                        class="inline-flex items-center gap-2 rounded-xl border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/5"
+                    >
+                        <Icon name="mail" class="size-4" /> Contáctame
+                    </a>
                 </div>
-                <div class="flex justify-center gap-2 flex-wrap">
-                    {SKILLS.map((skill) => <Skill skill={skill} />)}
+
+                <div class="mt-8 flex items-center justify-center gap-5 text-sm text-slate-400 lg:justify-start">
+                    <span class="inline-flex items-center gap-1.5"><Icon name="pin" class="size-4" /> {PROFILE.location}</span>
+                    <a href={PROFILE.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" class="transition hover:text-white"><Icon name="linkedin" /></a>
+                    <a href={PROFILE.github} target="_blank" rel="noopener" aria-label="GitHub" class="transition hover:text-white"><Icon name="github" /></a>
                 </div>
-                <div class="flex flex-col gap-1 text-gray-300 p-2">
-                    <p>
-Tengo experiencia en el soporte e implementación de sistemas ERP, incluyendo la adaptación de 
-funcionalidades y generación de reportes personalizados. También desarrollo aplicaciones 
-web dinámicas y escalables utilizando JavaScript, TypeScript, HTML5, CSS3 y TailwindCSS, 
-con manejo de bases de datos como PostgreSQL y MySQL, y control de versiones con Git y Bitbucket.
- Esta combinación de habilidades me permite aportar soluciones técnicas completas y orientadas a la mejora de procesos.
-                    
-                        
-                    </p>
-                </div>
-            </article>
-            <article>
-                <h3
-                    class="text-center text-lg md:text-xl text-white font-bold mb-2"
-                >
-                    Experiencia
-                </h3>
-                <JobTimeline />
-            </article>
-        </section>
-        <section
-            id="projects"
-            class="max-w-screen-lg mx-auto grid place-content-center gap-12"
-        >
-            <div class="flex justify-center mt-8">
-                <h3
-                    class="w-fit border-b border-b-custom-purple text-xl md:text-2xl lg:text-4xl font-semibold"
-                >
-                    Proyectos
-                </h3>
             </div>
-            <div class="w-full grid place-content-center gap-16">
+
+            <div class="relative order-first mx-auto w-48 sm:w-64 lg:order-none lg:w-80" data-reveal>
+                <div class="absolute -inset-3 rounded-full bg-gradient-to-tr from-indigo-500 via-violet-500 to-cyan-400 opacity-60 blur-2xl"></div>
+                <div class="relative aspect-square overflow-hidden rounded-full bg-gradient-to-tr from-indigo-500 to-cyan-400 p-1">
+                    <img
+                        src={PROFILE.photo}
+                        alt={`Foto de ${PROFILE.name}`}
+                        width="461"
+                        height="389"
+                        class="size-full rounded-full bg-slate-100 object-cover object-top"
+                    />
+                </div>
+                <div class="absolute -bottom-2 -left-4 flex items-center gap-2 rounded-2xl border border-white/10 bg-slate-900/90 px-4 py-3 shadow-xl backdrop-blur">
+                    <Icon name="code" class="size-5 text-cyan-400" />
+                    <span class="text-sm font-semibold text-white">Full Stack</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="mx-auto mt-16 max-w-6xl px-4 sm:px-6" data-reveal>
+            <dl class="grid grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-white/[0.03]">
                 {
-                    PROJECTS.map((project, index) => (
-                        <Project project={project} index={index} />
+                    STATS.map((s) => (
+                        <div class="flex flex-col-reverse px-2 py-5 text-center sm:py-6">
+                            <dt class="mt-1 text-xs text-slate-400 sm:text-sm">{s.label}</dt>
+                            <dd class="font-display text-2xl font-bold text-white sm:text-3xl">{s.value}</dd>
+                        </div>
                     ))
                 }
+            </dl>
+        </div>
+    </section>
+
+    <main>
+        <!-- SOBRE MÍ -->
+        <section id="about" class="border-t border-white/5 bg-slate-900/40 py-24">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6">
+                <SectionHeading eyebrow="Sobre mí" title="Habilidades profesionales" />
+                <div class="grid gap-12 lg:grid-cols-2 lg:items-start">
+                    <div class="space-y-4 text-lg leading-relaxed text-slate-400" data-reveal>
+                        {PROFILE.about.map((p) => <p>{p}</p>)}
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 sm:grid-cols-4" data-reveal>
+                        {SKILLS.map((skill) => <Skill skill={skill} />)}
+                    </div>
+                </div>
             </div>
         </section>
 
-
-
-        <section
-            id="contact"
-            class="mt-40 relative h-[610px] xs:h-[590px] sl:h-[540px] sm:h-[560px] lg:h-[610px]"
-        >
-            <div
-                class=" bg-white shadow-2xl py-4 lg:py-8 px-4 mx-auto max-w-screen-md"
-            >
-                <h2
-                    class="mb-4 text-4xl tracking-tight font-extrabold text-center text-gray-900 dark:text-white"
-                >
-                    Contactame!
-                </h2>
-                <p
-                    class="mb-8 lg:mb-16 font-light text-center text-gray-500 dark:text-gray-400 sm:text-xl"
-                >
-                    Si tienes alguna pregunta o un proyecto no dudes en comunicarte.
-
-                    <a href="mailto:fabian.fp95@gmail.com"
-                target="_blank"
-                class="mt-20 mb-8 lg:mb-16 font-light text-center text-black  sm:text-xl"
-                >fabian.fp95@gmail.com</a>
-              
-                </p>
-    
-
-                
+        <!-- EXPERIENCIA -->
+        <section id="experience" class="py-24">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6">
+                <SectionHeading eyebrow="Trayectoria" title="Experiencia" />
+                <JobTimeline />
             </div>
         </section>
 
+        <!-- PROYECTOS -->
+        <section id="projects" class="border-t border-white/5 bg-slate-900/40 py-24">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6">
+                <SectionHeading
+                    eyebrow="Portafolio"
+                    title="Proyectos destacados"
+                    subtitle="Una selección de trabajos en desarrollo web, backend, ciencia de datos e inteligencia de negocios."
+                />
+                <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {PROJECTS.map((project) => <Project project={project} />)}
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section id="contact" class="py-24">
+            <div class="mx-auto max-w-4xl px-4 sm:px-6">
+                <div
+                    class="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-indigo-600/30 via-slate-900 to-cyan-600/20 px-6 py-14 text-center sm:px-12"
+                    data-reveal
+                >
+                    <div class="bg-grid absolute inset-0 -z-0 opacity-60"></div>
+                    <div class="relative">
+                        <p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-indigo-300">Contacto</p>
+                        <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">¿Trabajamos juntos?</h2>
+                        <p class="mx-auto mt-4 max-w-xl text-slate-300">
+                            Si tienes alguna pregunta o un proyecto en mente, no dudes en escribirme. Te responderé lo antes posible.
+                        </p>
+                        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+                            <a
+                                href={`mailto:${PROFILE.email}`}
+                                class="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-200"
+                            >
+                                <Icon name="mail" class="size-4" /> {PROFILE.email}
+                            </a>
+                            <a
+                                href={PROFILE.linkedin}
+                                target="_blank"
+                                rel="noopener"
+                                class="inline-flex items-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                            >
+                                <Icon name="linkedin" class="size-4" /> LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
+
     <Footer />
 </Layout>

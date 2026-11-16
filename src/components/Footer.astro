@@ -1,4 +1,17 @@
-<footer class="p-1 bg-custom-purple_darker pt-32">
-    <div class="mx-auto max-w-screen-xl text-center"> 
+---
+import Icon from "./Icon.astro";
+import { PROFILE } from "../data/portfolio";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-white/10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:px-6">
+        <p>© {year} {PROFILE.name}. Hecho con Astro y Tailwind CSS.</p>
+        <div class="flex items-center gap-3">
+            <a href={PROFILE.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" class="transition hover:text-white"><Icon name="linkedin" /></a>
+            <a href={PROFILE.github} target="_blank" rel="noopener" aria-label="GitHub" class="transition hover:text-white"><Icon name="github" /></a>
+            <a href={`mailto:${PROFILE.email}`} aria-label="Correo" class="transition hover:text-white"><Icon name="mail" /></a>
+        </div>
     </div>
 </footer>
