@@ -29,7 +29,7 @@ export const PROFILE = {
     intro: "Profesional en tecnología apasionado por crear soluciones digitales eficientes y funcionales: desde aplicaciones web hasta análisis de datos y sistemas ERP.",
     location: "Cuenca, Ecuador",
     email: "fabian.fp95@gmail.com",
-    photo: "/perfil.png",
+    photo: "/perfil.jpg",
     linkedin: "https://ec.linkedin.com/in/walter-fabian-farez-plaza-66358931a",
     github: "https://github.com/wf-farez",
     about: [
@@ -58,6 +58,11 @@ export const SKILLS: Skill[] = [
 
 export const JOBS: Job[] = [
     {
+        date: "Nov 2026 — Actualidad",
+        title: "Técnico de investigacion",
+        empresa: "Grupo de Investigación CITMOV",
+        description:
+"Responsable de la gestión de información y del soporte técnico del portal web del Grupo de Investigación CITMOV, asegurando la correcta organización, actualización y visibilidad de proyectos, publicaciones científicas y el directorio de miembros."    },{
         date: "Jul 2025 — Sep 2025",
         title: "Consultor Técnico",
         empresa: "Territorios Inteligentes",
