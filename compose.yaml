@@ -1,0 +1,14 @@
+services:
+  portafolio:
+    build: .
+    image: portafolio
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  tunel:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate --protocol http2 --url http://portafolio:80
+    depends_on:
+      - portafolio
+    restart: unless-stopped
